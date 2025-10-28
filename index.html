@@ -1,67 +1,287 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAP Garland, LLC</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>McGuire Strategies, LLC — Infrastructure & Building Systems</title>
+  <meta name="description" content="Civil, structural, electrical, and mechanical (HVAC) consulting. Ridgecrest, CA." />
+  <meta property="og:title" content="McGuire Strategies, LLC — Infrastructure & Building Systems" />
+  <meta property="og:description" content="Civil • Structural • Electrical • Mechanical — permits, plans, peer review." />
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f0f0f0;
-      color: #333;
+    :root{
+      /* Steel blue + white + graphite */
+      --bg:#0b1117;            /* deep steel */
+      --panel:#0f1621;         /* card */
+      --text:#eaf1fb;          /* light */
+      --muted:#9fb1c9;         /* soft */
+      --accent:#2e7dd7;        /* steel blue */
+      --accent-2:#00c2ff;      /* cyan */
+      --radius:22px;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
     }
-    header {
-      background-color: #003366;
-      color: white;
-      padding: 30px 20px;
-      text-align: center;
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; color:var(--text);
+      background:
+        radial-gradient(1100px 520px at 15% -10%, rgba(46,125,215,.18), transparent),
+        radial-gradient(1000px 520px at 105% -15%, rgba(0,194,255,.12), transparent), var(--bg);
+      overflow-x:hidden}
+    a{color:inherit; text-decoration:none}
+
+    header{position:sticky; top:0; z-index:40; backdrop-filter:saturate(140%) blur(10px);
+      background:linear-gradient(180deg, rgba(11,17,23,.9), rgba(11,17,23,.35)); border-bottom:1px solid rgba(255,255,255,.08)}
+    .container{max-width:1120px; margin:0 auto; padding:0 20px}
+    .nav{display:flex; align-items:center; justify-content:space-between; height:72px}
+    .brand{display:flex; gap:.75rem; align-items:center; font-weight:900; letter-spacing:.5px}
+    .brand .logo{width:34px; height:34px; border-radius:10px; background:conic-gradient(from 180deg, var(--accent), var(--accent-2), var(--accent)); box-shadow:0 6px 16px rgba(46,125,215,.45)}
+    nav ul{display:flex; list-style:none; margin:0; padding:0; gap:.9rem}
+    nav a{padding:.55rem .8rem; border-radius:12px; color:var(--muted)}
+    nav a:hover{color:var(--text); background:rgba(255,255,255,.06)}
+    .cta-btn{position:relative; border:none; border-radius:999px; padding:.8rem 1.15rem; font-weight:800; letter-spacing:.3px; cursor:pointer; background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#07151b; box-shadow:0 10px 24px rgba(46,125,215,.35)}
+    .cta-btn:after{content:""; position:absolute; inset:-2px; border-radius:inherit; padding:2px; background:linear-gradient(90deg,var(--accent),transparent,var(--accent-2)); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; opacity:.35}
+
+    .hero{position:relative; min-height:72vh; display:grid; align-items:center; isolation:isolate;
+      background:radial-gradient(800px 400px at 75% 30%, rgba(46,125,215,.16), transparent), radial-gradient(800px 400px at 30% 75%, rgba(0,194,255,.14), transparent)}
+    .hero::before{content:""; position:absolute; inset:0; z-index:-2; background:url('https://img.freepik.com/free-photo/business-meeting-modern-office_9975-22680.jpg') center/cover no-repeat; opacity:.18; filter:saturate(118%) blur(.6px)}
+    .hero::after{content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(11,17,23,.92), rgba(11,17,23,.35) 40%, rgba(11,17,23,0))}
+    .hero-inner{padding:96px 0}
+    h1{font-size:clamp(2.2rem, 4.3vw, 3.8rem); margin:0 0 12px; line-height:1.06; letter-spacing:.3px; text-shadow:0 6px 34px rgba(46,125,215,.25)}
+    .sub{color:var(--muted); font-size:clamp(1rem, 1.6vw, 1.2rem); max-width:760px}
+    .hero-ctas{display:flex; gap:.75rem; margin-top:18px; flex-wrap:wrap}
+    .ghost-btn{border:1px solid rgba(255,255,255,.15); color:var(--text); border-radius:999px; padding:.8rem 1.1rem; background:rgba(255,255,255,.03)}
+    .ghost-btn:hover{border-color:rgba(255,255,255,.25); background:rgba(255,255,255,.06)}
+
+    .tabs{display:flex; gap:.4rem; flex-wrap:wrap}
+    .tabs button{border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.04); color:var(--text); border-radius:999px; padding:.5rem .9rem; cursor:pointer}
+    .tabs button.active{background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#07151b}
+
+    .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    .tile{background:var(--panel); border:1px solid rgba(255,255,255,.1); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow)}
+    .tile .media{height:160px; background-size:cover; background-position:center}
+    .tile .bd{padding:18px}
+
+    section{padding:80px 0}
+    .features{display:grid; grid-template-columns:repeat(4,1fr); gap:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.1); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+    .icon{width:48px; height:48px; border-radius:14px; display:grid; place-items:center; background:linear-gradient(135deg, rgba(46,125,215,.2), rgba(46,125,215,.05)); border:1px solid rgba(46,125,215,.35)}
+
+    .contact{display:grid; grid-template-columns:1.2fr .8fr; gap:22px}
+    .contact .panel{background:var(--panel); border:1px solid rgba(255,255,255,.1); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+
+    footer{padding:40px 0 60px; color:var(--muted)}
+    .footer-bar{display:flex; gap:14px; flex-wrap:wrap; align-items:center; justify-content:space-between}
+    .chip{border:1px solid rgba(255,255,255,.22); padding:.45rem .7rem; border-radius:999px}
+
+    .lang{display:flex; gap:.5rem; align-items:center}
+    .lang button{border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.06); color:var(--text); border-radius:999px; padding:.35rem .7rem; cursor:pointer}
+
+    /* reveal animation */
+    [data-reveal]{opacity:0; transform:translateY(8px); transition:opacity .5s ease, transform .5s ease}
+    .reveal-in{opacity:1 !important; transform:none !important}
+
+    @media (max-width:1000px){
+      .features{grid-template-columns:repeat(2,1fr)}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+      .contact{grid-template-columns:1fr}
     }
-    section {
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
-    h1, h2 {
-      color: #003366;
-    }
-    .contact {
-      background: #fff;
-      padding: 20px;
-      border-left: 5px solid #003366;
-      margin-top: 30px;
-    }
-    footer {
-      background-color: #003366;
-      color: white;
-      text-align: center;
-      padding: 15px;
-      margin-top: 50px;
+    @media (max-width:640px){
+      nav ul{display:none}
+      h1{font-size:2rem}
+      .features{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>CAP Garland, LLC</h1>
-    <p>Private Investment Fund</p>
+    <div class="container nav">
+      <a class="brand" href="#top"><span class="logo"></span><span data-txt="brand">McGuire Strategies, LLC</span></a>
+      <nav>
+        <ul>
+          <li><a href="#services" data-txt="navServices">Services</a></li>
+          <li><a href="#projects" data-txt="navProjects">Projects</a></li>
+          <li><a href="#contact" data-txt="navContact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="lang">
+        <span class="small" data-txt="lang">Language:</span>
+        <button onclick="setLang('en')">EN</button>
+        <button onclick="setLang('fr')">FR</button>
+        <button onclick="setLang('ar')">AR</button>
+      </div>
+    </div>
   </header>
 
-  <section>
-    <h2>About Us</h2>
-    <p>CAP Garland, LLC is a Washington-based private investment fund focused on delivering value through diversified investment strategies.</p>
+  <main class="hero" id="top">
+    <div class="container hero-inner">
+      <h1 data-reveal data-txt="heroTitle">Plans, permits, and peer review — done right.</h1>
+      <p class="sub" data-reveal data-txt="heroSub">Civil, structural, electrical, and mechanical (HVAC) consulting for sites and buildings across Southern California.</p>
+      <div class="hero-ctas" data-reveal>
+        <a class="cta-btn" href="#services" data-txt="ctaSee">Explore Services</a>
+        <a class="ghost-btn" href="portfolio.pdf" download data-txt="ctaPDF">Download Portfolio (PDF)</a>
+      </div>
+      <div class="divider" data-reveal style="height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent)"></div>
 
-    <h2>Contact</h2>
-    <div class="contact">
-      <p><strong>Address:</strong> 915 W 2nd Ave, Spokane, WA 99201</p>
-      <p><strong>Email:</strong> <a href="mailto:ryanberg@capgarland.shop">ryanberg@capgarland.shop</a></p>
-      <p><strong>Phone:</strong> (509) 822-3850</p>
+      <section class="features" aria-label="Highlights">
+        <article class="card" data-reveal>
+          <div class="icon">📐</div>
+          <h3 data-txt="feat1">Code‑aligned</h3>
+          <p class="small" data-txt="feat1sub">Clear details matched to local requirements.</p>
+        </article>
+        <article class="card" data-reveal>
+          <div class="icon">⚙️</div>
+          <h3 data-txt="feat2">Coordinated</h3>
+          <p class="small" data-txt="feat2sub">MEP + structural checks to reduce clashes.</p>
+        </article>
+        <article class="card" data-reveal>
+          <div class="icon">🧭</div>
+          <h3 data-txt="feat3">Permitting Help</h3>
+          <p class="small" data-txt="feat3sub">Submittals, responses, and revisions tracked.</p>
+        </article>
+        <article class="card" data-reveal>
+          <div class="icon">⏱️</div>
+          <h3 data-txt="feat4">On Schedule</h3>
+          <p class="small" data-txt="feat4sub">Milestones and delivery dates you can plan around.</p>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title" data-reveal data-txt="svcTitle">Our Services</h2>
+      <p class="section-sub" data-reveal data-txt="svcSub">Tap a tab to view scope. We tailor deliverables to each project.</p>
+      <div class="tabs" role="tablist" style="margin-bottom:14px">
+        <button class="active" data-tab="civil" role="tab">Civil</button>
+        <button data-tab="struct" role="tab">Structural</button>
+        <button data-tab="elect" role="tab">Electrical</button>
+        <button data-tab="mech" role="tab">Mechanical (HVAC)</button>
+      </div>
+      <div id="civil" class="tile" style="padding:18px">
+        <ul class="small">
+          <li>Site plans, grading & drainage, utilities layout</li>
+          <li>Public works coordination & encroachment permits</li>
+          <li>Stormwater reports & erosion control (SWPPP)</li>
+        </ul>
+      </div>
+      <div id="struct" class="tile" style="display:none; padding:18px">
+        <ul class="small">
+          <li>Foundations, shear walls, steel & concrete framing</li>
+          <li>Seismic checks, retrofit details, calculations</li>
+          <li>Shop drawing review & RFI responses</li>
+        </ul>
+      </div>
+      <div id="elect" class="tile" style="display:none; padding:18px">
+        <ul class="small">
+          <li>Power distribution, panel schedules, fault current</li>
+          <li>Lighting & controls, Title 24 documentation</li>
+          <li>Renewables & EV charging layouts</li>
+        </ul>
+      </div>
+      <div id="mech" class="tile" style="display:none; padding:18px">
+        <ul class="small">
+          <li>Load calcs, equipment selection, duct/pipe design</li>
+          <li>Ventilation & IAQ strategies, energy compliance</li>
+          <li>Commissioning support & as‑builts</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title" data-reveal data-txt="projTitle">Recent Projects</h2>
+      <p class="section-sub" data-reveal data-txt="projSub">Industrial, commercial, and civic scopes across Southern California.</p>
+      <div class="grid-3">
+        <article class="tile" data-reveal>
+          <div class="media" style="background-image:url('https://storage.yandexcloud.net/moskvichmag/uploads/2025/07/shutterstock_1389400292.jpg');"></div>
+          <div class="bd"><h3>Industrial Upfit</h3><p class="small">Tenant improvement, power & HVAC zoning.</p></div>
+        </article>
+        <article class="tile" data-reveal>
+          <div class="media" style="background-image:url('https://i.pinimg.com/originals/21/37/8a/21378aaa0fc6f913b36f14ad763d68ff.jpg');"></div>
+          <div class="bd"><h3>Bridge Retrofit</h3><p class="small">Seismic joints & deck overlay.</p></div>
+        </article>
+        <article class="tile" data-reveal>
+          <div class="media" style="background-image:url('https://img.freepik.com/free-photo/business-meeting-modern-office_9975-22680.jpg');"></div>
+          <div class="bd"><h3>Office Core</h3><p class="small">Lighting upgrade & egress cleanup.</p></div>
+        </article>
+      </div>
+      <p style="margin-top:18px"><a class="cta-btn" href="portfolio.pdf" download>Download Portfolio (PDF)</a>
+      <span class="small" style="margin-left:.6rem">— replace <code>portfolio.pdf</code> with your hosted file when deploying.</span></p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container contact">
+      <div class="panel form" data-reveal>
+        <h2 class="section-title" data-txt="contactTitle">Request a Proposal</h2>
+        <p class="section-sub" data-txt="contactSub">Share scope, address/APN, and target dates — we’ll reply with steps and a rough timeline.</p>
+        <form onsubmit="event.preventDefault(); alert('Thanks! We\'ll reply shortly.');">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px">
+            <label><span class="small" data-txt="yourName">Your name</span><input required placeholder="First & Last" /></label>
+            <label><span class="small" data-txt="emailPhone">Email or phone</span><input required placeholder="you@example.com or +1 …" /></label>
+          </div>
+          <label><span class="small" data-txt="projectInfo">Project info</span><textarea style="min-height:120px" placeholder="Site address, scope (civil/struct/elect/mech), deadlines…"></textarea></label>
+          <div style="margin-top:12px; display:flex; gap:.6rem; flex-wrap:wrap">
+            <button class="cta-btn" type="submit" data-txt="send">Send</button>
+            <a class="ghost-btn" href="tel:+16366551722">Call: +1 (636) 655‑1722</a>
+            <a class="ghost-btn" target="_blank" href="https://wa.me/16366551722">WhatsApp</a>
+            <a class="ghost-btn" href="mailto:admin@geldop.shop">Email</a>
+          </div>
+        </form>
+      </div>
+      <div class="panel" data-reveal>
+        <h3 data-txt="contact">Contact</h3>
+        <p class="small">admin@geldop.shop</p>
+        <p class="small">+1 (636) 655‑1722</p>
+        <div class="divider" style="height:1px; margin:14px 0; background:linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent)"></div>
+        <h3 data-txt="address">Address</h3>
+        <p class="small">MARLENE CT<br/>RIDGECREST, CA 93555<br/>United States</p>
+        <div class="divider" style="height:1px; margin:14px 0; background:linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent)"></div>
+        <h3 data-txt="map">Map</h3>
+        <div class="tile" style="height:260px; border-radius:var(--radius); overflow:hidden">
+          <iframe title="Map" width="100%" height="100%" style="border:0" loading="lazy"
+            src="https://www.google.com/maps?q=MARLENE%20CT%2C%20RIDGECREST%2C%20CA%2093555&output=embed"></iframe>
+        </div>
+        <div class="divider" style="height:1px; margin:14px 0; background:linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent)"></div>
+        <h3>Hours</h3>
+        <p class="small">Mon–Fri 9:00–18:00 · Sat by appointment</p>
+      </div>
     </div>
   </section>
 
   <footer>
-    &copy; 2025 CAP Garland, LLC. All rights reserved.
+    <div class="container footer-bar">
+      <div style="display:flex; align-items:center; gap:.6rem"><span class="logo" style="width:26px; height:26px"></span><span>© <span id="year"></span> McGuire Strategies, LLC</span></div>
+      <div class="chip">Engineering Consulting</div>
+      <div class="chip">Ridgecrest, CA</div>
+    </div>
   </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Tabs logic
+    const tabs = document.querySelectorAll('.tabs button');
+    const panels = { civil:document.getElementById('civil'), struct:document.getElementById('struct'), elect:document.getElementById('elect'), mech:document.getElementById('mech') };
+    tabs.forEach(btn=>btn.addEventListener('click',()=>{ tabs.forEach(b=>b.classList.remove('active')); btn.classList.add('active'); Object.values(panels).forEach(p=>p.style.display='none'); panels[btn.dataset.tab].style.display='block'; }));
+
+    // Simple i18n (EN/FR/AR)
+    const dict = {
+      en:{brand:"McGuire Strategies, LLC",navServices:"Services",navProjects:"Projects",navContact:"Contact",lang:"Language:",heroTitle:"Plans, permits, and peer review — done right.",heroSub:"Civil, structural, electrical, and mechanical (HVAC) consulting for sites and buildings across Southern California.",ctaSee:"Explore Services",ctaPDF:"Download Portfolio (PDF)",feat1:"Code‑aligned",feat1sub:"Clear details matched to local requirements.",feat2:"Coordinated",feat2sub:"MEP + structural checks to reduce clashes.",feat3:"Permitting Help",feat3sub:"Submittals, responses, and revisions tracked.",feat4:"On Schedule",feat4sub:"Milestones and delivery dates you can plan around.",svcTitle:"Our Services",svcSub:"Tap a tab to view scope. We tailor deliverables to each project.",projTitle:"Recent Projects",projSub:"Industrial, commercial, and civic scopes across Southern California.",contactTitle:"Request a Proposal",contactSub:"Share scope, address/APN, and target dates — we’ll reply with steps and a rough timeline.",yourName:"Your name",emailPhone:"Email or phone",projectInfo:"Project info",send:"Send",contact:"Contact",address:"Address",map:"Map"},
+      fr:{brand:"McGuire Strategies, LLC",navServices:"Services",navProjects:"Projets",navContact:"Contact",lang:"Langue :",heroTitle:"Plans, permis et revue technique — faits correctement.",heroSub:"Ingénierie civile, structurelle, électrique et CVC pour sites et bâtiments en Californie du Sud.",ctaSee:"Explorer les services",ctaPDF:"Télécharger le portfolio (PDF)",feat1:"Conforme au code",feat1sub:"Détails adaptés aux exigences locales.",feat2:"Coordonné",feat2sub:"Vérifications MEP + structure pour réduire les conflits.",feat3:"Aide aux permis",feat3sub:"Dossiers, réponses et révisions suivis.",feat4:"Dans les délais",feat4sub:" Jalons et livrables planifiables.",svcTitle:"Nos services",svcSub:"Appuyez sur un onglet pour voir la portée.",projTitle:"Projets récents",projSub:"Industriel, commercial et public en Californie du Sud.",contactTitle:"Demander une proposition",contactSub:"Partagez la portée, l'adresse/APN et les dates cibles — nous répondrons avec les étapes et le calendrier.",yourName:"Votre nom",emailPhone:"Email ou téléphone",projectInfo:"Infos projet",send:"Envoyer",contact:"Contact",address:"Adresse",map:"Carte"},
+      ar:{brand:"ماكغواير ستراتيجيس، ذ.م.م",navServices:"الخدمات",navProjects:"المشاريع",navContact:"اتصل بنا",lang:"اللغة:",heroTitle:"مخططات وتصاريح ومراجعة هندسية — على أكمل وجه.",heroSub:"خدمات هندسية مدنية وإنشائية وكهربائية وميكانيكية (تكييف) في جنوب كاليفورنيا.",ctaSee:"استكشف الخدمات",ctaPDF:"حمّل ملف الأعمال (PDF)",feat1:"متوافق مع الأكواد",feat1sub:"تفاصيل واضحة وفق المتطلبات المحلية.",feat2:"تنسيق متكامل",feat2sub:"مراجعات MEP والهيكل لتقليل التعارضات.",feat3:"مساندة التصاريح",feat3sub:"تقديم الملفات والمتابعة والردود.",feat4:"ضمن الجدول",feat4sub:"مواعيد تسليم يمكن الاعتماد عليها.",svcTitle:"خدماتنا",svcSub:"اضغط على تبويب لعرض النطاق.",projTitle:"أحدث المشاريع",projSub:"صناعي وتجاري ومدني عبر جنوب كاليفورنيا.",contactTitle:"طلب عرض",contactSub:"اذكر النطاق والعنوان/APN والمواعيد المستهدفة — سنرد بالخطوات والمدة التقريبية.",yourName:"اسمك",emailPhone:"البريد أو الهاتف",projectInfo:"معلومات المشروع",send:"إرسال",contact:"التواصل",address:"العنوان",map:"الخريطة"}
+    };
+    function setLang(lang){
+      const t = dict[lang] || dict.en; document.documentElement.setAttribute('lang', lang); document.documentElement.setAttribute('data-dir', lang==='ar'?'rtl':'ltr'); document.documentElement.dir = (lang==='ar')?'rtl':'ltr';
+      document.querySelectorAll('[data-txt]').forEach(el=>{ const k=el.getAttribute('data-txt'); if(t[k]) el.textContent=t[k]; });
+    }
+
+    // Reveal on scroll
+    const inView = (el)=> el.getBoundingClientRect().top < window.innerHeight * 0.9;
+    const revealables = Array.from(document.querySelectorAll('[data-reveal]'));
+    const tick = () => { revealables.forEach(el => inView(el) && el.classList.add('reveal-in')); };
+    tick(); window.addEventListener('scroll', tick, {passive:true});
+  </script>
 </body>
 </html>
